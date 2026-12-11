@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102424-8591-RelativeDimensionOfPosetsWithPlanarDiagrams",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a constant $C\\ge 0$ such that $\\operatorname{rdim}(P)\\le C$ for every finite poset $P$ that admits a planar diagram? The same constant must work for all such posets, regardless of their size.",
+          "title": "Relative dimension of posets with planar diagrams",
+          "value": "The question asks whether a planar diagram gives a uniform bound on the minimum average number of occurrences of a vertex in a local realizer. Ordinary dimension and local dimension are both unbounded on this family."
+        },
+        "zh": {
+          "statement": "是否存在常数 $C\\ge 0$，使得每个具有平面图式的有限偏序集 $P$ 都满足 $\\operatorname{rdim}(P)\\le C$？同一个常数必须适用于任意大小的这类偏序集。",
+          "title": "具有平面图式的偏序集的相对维数",
+          "value": "本题问的是平面图式能否统一控制局部实现子中每个顶点的最小平均出现次数。在这类偏序集上，通常维数和局部维数均已知无界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dominik Dürrschnabel",
+          "Jędrzej Hodor",
+          "Piotr Micek",
+          "Gerd Stumme",
+          "William T. Trotter"
+        ],
+        "locator": "Section Four, Question Three, page nine. The definitions of posets, local realizers and relative dimension are in Section One, pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme and William T. Trotter posed the question. The preceding paragraph cites David Kelly for ordinary dimension and Bartłomiej Bosek, Jarosław Grytczuk and William T. Trotter for local dimension.",
+        "revision": "4cbeb3035e901eea7e61d24631cd3b9f9443231f",
+        "sha256": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27"
+      },
+      "state": "preparing",
+      "target_digest": "8dc4a3deb265a6a6645055d8183c1e06f6ffae2b2b047ac481469e928b64d314"
+    }
+  }
 }
