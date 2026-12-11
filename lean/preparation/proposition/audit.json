@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cardinality zero is allowed and the three order axioms then hold vacuously.",
+      "clause": "finite-posets",
+      "conclusion": "A relabeling of a finite ground set preserves comparisons, covers, diagrams, and occurrence costs.",
+      "definitions": "The three conjuncts assert reflexivity, antisymmetry, and transitivity, exactly as in the definition of a poset.",
+      "dependencies": "This comparison uses the finite-poset and induced-order definitions in Basic Definitions on page one.",
+      "hypotheses": "The relation axioms are required before the planar-diagram and local-realizer properties apply.",
+      "nonvacuity": "A singleton with its reflexive order satisfies the relation axioms and has a planar diagram.",
+      "quantifiers": "The target ranges over every natural cardinality and every binary relation on the finite set of that cardinality.",
+      "scope_and_credit": "The paper works throughout with finite posets and Question Three adds no height, size, or connectivity bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition permits isolated vertices, disconnected diagrams, and edges sharing an endpoint. It excludes a vertex lying inside an edge.",
+      "clause": "upward-planar-diagram",
+      "conclusion": "Any shared point of two distinct closed edges must be a common endpoint. These conditions describe a planar Hasse diagram.",
+      "definitions": "A cover is a strict comparison with no intermediate element. A point on an open edge is given by a strict convex interpolation of its endpoints.",
+      "dependencies": "The predicate uses covers of the supplied order and real plane coordinates. The paper uses the standard term planar diagram in Question Three.",
+      "hypotheses": "Vertices are placed injectively, each cover strictly rises, open edges omit all vertices, and distinct open edges are disjoint.",
+      "nonvacuity": "A finite chain drawn on a vertical line in its chain order satisfies the diagram conditions, as do isolated vertices alone.",
+      "quantifiers": "A placement is chosen for each poset and is checked for every cover, every vertex, and every pair of distinct covers.",
+      "scope_and_credit": "The background refers to planar diagrams. An arbitrary planar embedding of the undirected cover graph is a different condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty members and repetitions can be dropped while preserving witnesses and without increasing the total size.",
+      "clause": "partial-linear-extensions",
+      "conclusion": "A partial extension can be listed in increasing order. Conversely the image and its positional order recover the partial extension.",
+      "definitions": "An injective enumeration gives a linear order on its image by comparing positions. The order condition for each input comparison makes it an extension.",
+      "dependencies": "This clause uses the forward implication of the order reconstruction condition for each co-occurring comparable pair.",
+      "hypotheses": "There is no requirement that any one member span the whole poset. Only comparisons of elements in its image constrain that member.",
+      "nonvacuity": "A chain, including a singleton, is itself a linear extension on its entire ground set and yields a one-member local realizer.",
+      "quantifiers": "A finite number of members is chosen, each with its own finite domain and an injective list of elements of the poset.",
+      "scope_and_credit": "Section One defines a finite set of partial linear extensions. The indexed formulation has equivalent existence at a given cost bound after deleting identical ordered members.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the entries coincide, one position serves both and the clause requires at least one appearance of the element.",
+      "clause": "pair-coverage",
+      "conclusion": "The positional equalities ensure both elements appear together and that missing pairs cannot pass the comparison test by vacuity.",
+      "definitions": "A member contains an element exactly when some position of its enumeration is labeled by that element.",
+      "dependencies": "The pair-coverage clause uses the finite indexed family and its enumeration maps defined immediately above it.",
+      "hypotheses": "Coverage is a separate conjunct from order reconstruction and applies without any comparability assumption.",
+      "nonvacuity": "In a singleton the diagonal still requires a witness member. The empty index family cannot serve a nonempty poset.",
+      "quantifiers": "For each ordered pair of elements, there exists an index with positions of both elements in that one member.",
+      "scope_and_credit": "This is the explicit common-membership condition of Local Dimension in Section One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal gives a reflexive positional comparison. No impossible strict reversal is demanded of a comparable pair.",
+      "clause": "order-reconstruction",
+      "conclusion": "Comparable pairs are ordered correctly wherever they occur. Both strict orientations of incomparable pairs follow by applying the reverse implication to both ordered pairs.",
+      "definitions": "Precedes or equals is the non-strict order on positions in the indexed enumeration of each member.",
+      "dependencies": "The construction combines the partial orders represented by positions with the separate common-membership condition.",
+      "hypotheses": "Pair coverage is available separately, and injectivity identifies equal entries with equal positions.",
+      "nonvacuity": "For two incomparable vertices, the two opposite total orders on that pair witness the two required orientations.",
+      "quantifiers": "For every ordered pair the test compares positions in every family member containing both entries.",
+      "scope_and_credit": "The biconditional is the one in the paper on page two and uses the original partial order on the ground set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty case is handled separately by the source convention. Removing any duplicate extension cannot increase the sum.",
+      "clause": "relative-frequency",
+      "conclusion": "The minimum relative frequency is at most the fixed bound exactly when some local realizer has total cost at most the bound times the ground-set size.",
+      "definitions": "Each injected list contributes its domain cardinality. Summing these sizes counts the total number of occurrences in the family.",
+      "dependencies": "This clause uses the local realizer conditions and the paper’s minimum of relative frequencies in Section One on page two.",
+      "hypotheses": "For a nonempty finite poset the denominator is strictly positive, so multiplying by the cardinality preserves the non-strict comparison.",
+      "nonvacuity": "For a nonempty chain the full chain extension has total cost its cardinality and hence relative frequency one.",
+      "quantifiers": "For each admissible poset the family witness may depend on the poset, while its cost is tested against the previously fixed bound.",
+      "scope_and_credit": "The cost is a total divided by the size of the poset, which is the average occurrence count from Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean encoding has no division and reproduces the source convention without a zero-denominator expression.",
+      "clause": "empty-poset",
+      "conclusion": "At size zero the choice of an empty family makes the cost inequality zero at both sides for every bound.",
+      "definitions": "An empty indexed family gives an empty sum, matching the source convention of relative frequency zero on the empty poset.",
+      "dependencies": "The argument uses the universal pair test over the empty ground set and the sum over an empty family.",
+      "hypotheses": "There is no ground element or cover at cardinality zero. The diagram and representation conditions admit empty data.",
+      "nonvacuity": "Cardinality zero contributes only a harmless case. Singletons and larger finite orders remain subject to the same uniform bound.",
+      "quantifiers": "The universal cardinality variable permits zero together with all positive sizes.",
+      "scope_and_credit": "The empty convention is explicitly printed in Relative Dimension on page two and does not add a mathematical restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant does not depend on cardinality, height, or a choice of drawing. The empty case imposes no constraint.",
+      "clause": "uniform-bound",
+      "conclusion": "The conclusion is the affirmative boundedness statement. Its negation asks for a planar-diagram poset exceeding each proposed bound.",
+      "definitions": "A finite nonnegative real bound can be rounded upward to a natural number. A natural bound is itself an admissible real bound.",
+      "dependencies": "This equivalence uses the cost threshold, relabeling of finite sets, and upward rounding of the uniform real upper bound.",
+      "hypotheses": "The universal relations are restricted by the partial-order axioms and the existence of a planar diagram.",
+      "nonvacuity": "Planar-diagram posets include chains of arbitrarily large finite size, and the diagonal condition already forces positive cost on a singleton.",
+      "quantifiers": "An existential natural bound precedes universal quantification over the size and order, so one bound serves every admissible poset.",
+      "scope_and_credit": "The five paper authors state this as their independent Question Three. The adjacent question about blocks has different hypotheses and conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79c910fef9ee8960a157e4d6127c9e5fce0cdd28498337546c302ae9cc9781eb",
+  "repository": "lean4human/L4H-20261211-102424-8591-RelativeDimensionOfPosetsWithPlanarDiagrams",
+  "reviewer_operation": "site-review-VnQcrTn5eh5WQ4FfiM_drvblp-HVJiYCXSAnArQSh-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Three of the fixed preprint is completely represented by one upper bound for all finite posets admitting planar diagrams. The review covers the order, all geometric conditions, partial extensions, joint coverage including the diagonal, the order biconditional, the total occurrence cost, and the empty convention. For nonempty inputs the cost inequality is obtained by multiplying the average bound by the positive cardinality. Relabeling, deduplicating the family, and rounding the bound upward preserve the boundedness assertion. No condition on connectedness, height, or blocks is needed. The cited ordinary and local dimension results are background, and the team’s separate written disproof addresses the fourth question.",
+  "source_digest": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27",
+  "target_id": "proposition"
+}
