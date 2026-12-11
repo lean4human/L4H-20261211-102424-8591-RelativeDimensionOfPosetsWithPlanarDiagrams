@@ -24,6 +24,30 @@
           "value": "本题问的是平面图式能否统一控制局部实现子中每个顶点的最小平均出现次数。在这类偏序集上，通常维数和局部维数均已知无界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty order admits an empty family of total cost zero. Diagonal pairs in nonempty orders require a witness. The planar diagram can have isolated or disconnected vertices.",
+        "correspondence": {
+          "conclusion": "One nonnegative upper bound is required for the relative dimensions of every poset satisfying the drawing hypothesis.",
+          "correspondence": "Orders on finite index sets cover all finite posets up to relabeling. Ordered lists encode partial extensions and the finite set of members can be recovered by deleting repeats. Bounding total cost is equivalent to bounding its average for a nonempty poset.",
+          "definitions": "Sections One point One, One point Three, and One point Four supply finite posets, partial linear extensions, local realizers, and relative dimension. The drawing condition uses the standard upward planar Hasse diagram.",
+          "hypotheses": "Each input is a finite partially ordered set admitting an upward straight-line drawing of its covers that intersects only at common endpoints.",
+          "reviewer": "site-review-VnQcrTn5eh5WQ4FfiM_drvblp-HVJiYCXSAnArQSh-Y",
+          "scope": "The target fixes the affirmative statement in the third question, with either a proof or a disproof possible. The ordinary and local dimension results give background. The fourth question concerns the different condition of bounded block relative dimension.",
+          "source_statement": "The third question in Section Four on page nine asks whether the relative dimension of posets with planar diagrams is bounded."
+        },
+        "dependencies": "The target uses the source definitions of partial order, local realizer, and relative frequency and the standard meaning of a planar Hasse diagram. The comparison uses finiteness, relabeling, deduplication, and positive-denominator arithmetic.",
+        "domains": "The relations range over finite index sets of every cardinality. Coordinates are real, list sizes and positions are finite, and a natural bound is equivalent to a real upper bound by upward rounding.",
+        "evidence": {
+          "audit_sha256": "ee7d64432cffdaa0da481af04660ae00ec97c9de6a799ba94bed9dcf9b783b57",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79c910fef9ee8960a157e4d6127c9e5fce0cdd28498337546c302ae9cc9781eb"
+        },
+        "nonvacuity": "Singletons and all finite chains meet the drawing condition. A singleton already needs one occurrence. The quantifiers range over sizes without an a priori upper limit.",
+        "preparer": "site-publication-4cbeb3035e901eea7e61d24631cd3b9f9443231f",
+        "reviewer": "site-review-VnQcrTn5eh5WQ4FfiM_drvblp-HVJiYCXSAnArQSh-Y",
+        "source_sha256": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27",
+        "target_digest": "8dc4a3deb265a6a6645055d8183c1e06f6ffae2b2b047ac481469e928b64d314"
+      },
       "source": {
         "authors": [
           "Dominik Dürrschnabel",
@@ -38,7 +62,7 @@
         "revision": "4cbeb3035e901eea7e61d24631cd3b9f9443231f",
         "sha256": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8dc4a3deb265a6a6645055d8183c1e06f6ffae2b2b047ac481469e928b64d314"
     }
   }
