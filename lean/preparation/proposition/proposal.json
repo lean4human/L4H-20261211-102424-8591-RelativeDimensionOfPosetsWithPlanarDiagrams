@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a constant $C\\ge 0$ such that $\\operatorname{rdim}(P)\\le C$ for every finite poset $P$ that admits a planar diagram? The same constant must work for all such posets, regardless of their size.",
+      "id": "finite-posets",
+      "lean_fragment": "  let isPartialOrder (n : ℕ) (leP : Fin n → Fin n → Prop) : Prop :=\n    (∀ a, leP a a) ∧\n    (∀ a b, leP a b → leP b a → a = b) ∧\n    (∀ a b c, leP a b → leP b c → leP a c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A planar diagram places the vertices at distinct points of the plane and draws each cover relation as a straight segment that rises from the smaller vertex to the larger one. The segments may meet only at common endpoints, and no vertex lies in the interior of a segment.",
+      "id": "upward-planar-diagram",
+      "lean_fragment": "  let covers (n : ℕ) (leP : Fin n → Fin n → Prop) (a b : Fin n) : Prop :=\n    a ≠ b ∧ leP a b ∧\n      ¬ (∃ c : Fin n, c ≠ a ∧ c ≠ b ∧ leP a c ∧ leP c b)\n  let onOpenSegment (lower upper point : ℝ × ℝ) : Prop :=\n    ∃ s : ℝ, 0 < s ∧ s < 1 ∧\n      point = ((1 - s) * lower.1 + s * upper.1,\n               (1 - s) * lower.2 + s * upper.2)\n  let hasPlanarDiagram (n : ℕ) (leP : Fin n → Fin n → Prop) : Prop :=\n    ∃ place : Fin n → ℝ × ℝ,\n      Function.Injective place ∧\n      (∀ a b, covers n leP a b → (place a).2 < (place b).2) ∧\n      (∀ a b v, covers n leP a b →\n        ¬ onOpenSegment (place a) (place b) (place v)) ∧\n      (∀ a b c d, covers n leP a b → covers n leP c d →\n        (a ≠ c ∨ b ≠ d) → ∀ point : ℝ × ℝ,\n          onOpenSegment (place a) (place b) point →\n            ¬ onOpenSegment (place c) (place d) point)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partial linear extension is a linear extension of the order induced on a subset of $P$. A local realizer is a finite set $\\mathcal{L}$ of partial linear extensions.",
+      "id": "partial-linear-extensions",
+      "lean_fragment": "    ∃ (t : ℕ) (size : Fin t → ℕ) (entry : (i : Fin t) → Fin (size i) → Fin n),\n      (∀ i, Function.Injective (entry i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every pair $x,y\\in P$, including $x=y$, lies together in the domain of at least one member of $\\mathcal{L}$.",
+      "id": "pair-coverage",
+      "lean_fragment": "      (∀ x y : Fin n,\n        (∃ (i : Fin t) (p q : Fin (size i)), entry i p = x ∧ entry i q = y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such ordered pair, $x\\le_P y$ holds if and only if $x$ precedes or equals $y$ in every member whose domain contains both vertices. Thus both orientations of each incomparable pair must occur.",
+      "id": "order-reconstruction",
+      "lean_fragment": "        (leP x y ↔ ∀ (i : Fin t) (p q : Fin (size i)),\n          entry i p = x → entry i q = y → p ≤ q)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonempty $P$, the relative dimension $\\operatorname{rdim}(P)$ is the least relative frequency over all local realizers $\\mathcal{L}$, where the relative frequency is\n$$\n\\frac{\\sum_{L\\in\\mathcal{L}}|\\operatorname{dom}(L)|}{|P|}.\n$$",
+      "id": "relative-frequency",
+      "lean_fragment": "Finset.univ.sum size ≤ bound * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty poset has relative dimension zero.",
+      "id": "empty-poset",
+      "lean_fragment": "  let hasLocalRealizerWithin (n bound : ℕ) (leP : Fin n → Fin n → Prop) : Prop :=\n    ∃ (t : ℕ) (size : Fin t → ℕ) (entry : (i : Fin t) → Fin (size i) → Fin n),\n      (∀ i, Function.Injective (entry i)) ∧\n      (∀ x y : Fin n,\n        (∃ (i : Fin t) (p q : Fin (size i)), entry i p = x ∧ entry i q = y) ∧\n        (leP x y ↔ ∀ (i : Fin t) (p q : Fin (size i)),\n          entry i p = x → entry i q = y → p ≤ q)) ∧\n      Finset.univ.sum size ≤ bound * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a constant $C\\ge 0$ such that $\\operatorname{rdim}(P)\\le C$ for every finite poset $P$ that admits a planar diagram? The same constant must work for all such posets, regardless of their size.",
+      "id": "uniform-bound",
+      "lean_fragment": "  ∃ bound : ℕ, ∀ (n : ℕ) (leP : Fin n → Fin n → Prop),\n    isPartialOrder n leP → hasPlanarDiagram n leP → hasLocalRealizerWithin n bound leP",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4cbeb3035e901eea7e61d24631cd3b9f9443231f",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a single bound for all finite posets with a planar diagram. It represents a local realizer by finite ordered lists and uses their total length after multiplying the bound by the number of elements.",
+      "credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme, and William T. Trotter posed the third question. David Kelly established unbounded ordinary dimension in this setting. Bartłomiej Bosek, Jarosław Grytczuk, and William T. Trotter established unbounded local dimension.",
+      "motivation": "Relative dimension measures the average number of times an element appears in a representation by partial linear extensions. Ordinary dimension and local dimension are both unbounded for posets with planar diagrams. The authors ask whether this average can nevertheless be uniformly bounded.",
+      "statement": "Does there exist a constant $C\\ge 0$ such that $\\operatorname{rdim}(P)\\le C$ for every finite poset $P$ that admits a planar diagram? The same constant must work for all such posets, regardless of their size.",
+      "title": "Relative dimension of posets with planar diagrams"
+    },
+    "zh": {
+      "contribution": "目标对所有具有平面图式的有限偏序集使用同一个上界。有限有序表表示局部实现子的成员，各表的总长度至多为上界与偏序集基数的乘积。",
+      "credit": "第三问由 Dominik Dürrschnabel、Jędrzej Hodor、Piotr Micek、Gerd Stumme 和 William T. Trotter 提出。David Kelly 证明了这类偏序集的通常维数无界，Bartłomiej Bosek、Jarosław Grytczuk 和 William T. Trotter 证明了其局部维数无界。",
+      "motivation": "相对维数衡量用部分线性扩张表示偏序集时，元素的最小平均出现次数。具有平面图式的偏序集的通常维数和局部维数都已知无界，作者询问这个平均量是否仍有统一上界。",
+      "statement": "是否存在常数 $C\\ge 0$，使得每个具有平面图式的有限偏序集 $P$ 都满足 $\\operatorname{rdim}(P)\\le C$？同一个常数必须适用于任意大小的这类偏序集。",
+      "title": "具有平面图式的偏序集的相对维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102424-8591-RelativeDimensionOfPosetsWithPlanarDiagrams",
+  "review_scope": {
+    "boundary_cases": "The empty order admits an empty family of total cost zero. Diagonal pairs in nonempty orders require a witness. The planar diagram can have isolated or disconnected vertices.",
+    "correspondence": {
+      "conclusion": "One nonnegative upper bound is required for the relative dimensions of every poset satisfying the drawing hypothesis.",
+      "correspondence": "Orders on finite index sets cover all finite posets up to relabeling. Ordered lists encode partial extensions and the finite set of members can be recovered by deleting repeats. Bounding total cost is equivalent to bounding its average for a nonempty poset.",
+      "definitions": "Sections One point One, One point Three, and One point Four supply finite posets, partial linear extensions, local realizers, and relative dimension. The drawing condition uses the standard upward planar Hasse diagram.",
+      "hypotheses": "Each input is a finite partially ordered set admitting an upward straight-line drawing of its covers that intersects only at common endpoints.",
+      "reviewer": "site-review-VnQcrTn5eh5WQ4FfiM_drvblp-HVJiYCXSAnArQSh-Y",
+      "scope": "The target fixes the affirmative statement in the third question, with either a proof or a disproof possible. The ordinary and local dimension results give background. The fourth question concerns the different condition of bounded block relative dimension.",
+      "source_statement": "The third question in Section Four on page nine asks whether the relative dimension of posets with planar diagrams is bounded."
+    },
+    "dependencies": "The target uses the source definitions of partial order, local realizer, and relative frequency and the standard meaning of a planar Hasse diagram. The comparison uses finiteness, relabeling, deduplication, and positive-denominator arithmetic.",
+    "domains": "The relations range over finite index sets of every cardinality. Coordinates are real, list sizes and positions are finite, and a natural bound is equivalent to a real upper bound by upward rounding.",
+    "nonvacuity": "Singletons and all finite chains meet the drawing condition. A singleton already needs one occurrence. The quantifiers range over sizes without an a priori upper limit.",
+    "preparer": "site-publication-4cbeb3035e901eea7e61d24631cd3b9f9443231f",
+    "reviewer": "site-review-VnQcrTn5eh5WQ4FfiM_drvblp-HVJiYCXSAnArQSh-Y",
+    "source_sha256": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27",
+    "target_digest": "8dc4a3deb265a6a6645055d8183c1e06f6ffae2b2b047ac481469e928b64d314"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dominik Dürrschnabel",
+      "Jędrzej Hodor",
+      "Piotr Micek",
+      "Gerd Stumme",
+      "William T. Trotter"
+    ],
+    "locator": "Section Four, Question Three, page nine. The definitions of posets, local realizers and relative dimension are in Section One, pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme and William T. Trotter posed the question. The preceding paragraph cites David Kelly for ordinary dimension and Bartłomiej Bosek, Jarosław Grytczuk and William T. Trotter for local dimension.",
+    "revision": "4cbeb3035e901eea7e61d24631cd3b9f9443231f",
+    "sha256": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27"
+  },
+  "source_digest": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27",
+  "sources": {
+    "README.md": {
+      "sha256": "a4d58d223919b04017df3869a05c49425768fd4349a0864bebf67c9a7cb39d27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isPartialOrder (n : ℕ) (leP : Fin n → Fin n → Prop) : Prop :=\n    (∀ a, leP a a) ∧\n    (∀ a b, leP a b → leP b a → a = b) ∧\n    (∀ a b c, leP a b → leP b c → leP a c)\n  let covers (n : ℕ) (leP : Fin n → Fin n → Prop) (a b : Fin n) : Prop :=\n    a ≠ b ∧ leP a b ∧\n      ¬ (∃ c : Fin n, c ≠ a ∧ c ≠ b ∧ leP a c ∧ leP c b)\n  let onOpenSegment (lower upper point : ℝ × ℝ) : Prop :=\n    ∃ s : ℝ, 0 < s ∧ s < 1 ∧\n      point = ((1 - s) * lower.1 + s * upper.1,\n               (1 - s) * lower.2 + s * upper.2)\n  let hasPlanarDiagram (n : ℕ) (leP : Fin n → Fin n → Prop) : Prop :=\n    ∃ place : Fin n → ℝ × ℝ,\n      Function.Injective place ∧\n      (∀ a b, covers n leP a b → (place a).2 < (place b).2) ∧\n      (∀ a b v, covers n leP a b →\n        ¬ onOpenSegment (place a) (place b) (place v)) ∧\n      (∀ a b c d, covers n leP a b → covers n leP c d →\n        (a ≠ c ∨ b ≠ d) → ∀ point : ℝ × ℝ,\n          onOpenSegment (place a) (place b) point →\n            ¬ onOpenSegment (place c) (place d) point)\n  let hasLocalRealizerWithin (n bound : ℕ) (leP : Fin n → Fin n → Prop) : Prop :=\n    ∃ (t : ℕ) (size : Fin t → ℕ) (entry : (i : Fin t) → Fin (size i) → Fin n),\n      (∀ i, Function.Injective (entry i)) ∧\n      (∀ x y : Fin n,\n        (∃ (i : Fin t) (p q : Fin (size i)), entry i p = x ∧ entry i q = y) ∧\n        (leP x y ↔ ∀ (i : Fin t) (p q : Fin (size i)),\n          entry i p = x → entry i q = y → p ≤ q)) ∧\n      Finset.univ.sum size ≤ bound * n\n  ∃ bound : ℕ, ∀ (n : ℕ) (leP : Fin n → Fin n → Prop),\n    isPartialOrder n leP → hasPlanarDiagram n leP → hasLocalRealizerWithin n bound leP\n",
+    "state": "preparing",
+    "target_digest": "8dc4a3deb265a6a6645055d8183c1e06f6ffae2b2b047ac481469e928b64d314"
+  },
+  "target_id": "proposition"
+}
